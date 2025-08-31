@@ -1,0 +1,20 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(white, transparent) 1px 1px / 50px 50px;
+  animation: stars 40s linear infinite;
+}
+
+@keyframes stars {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-50px, -50px); }
+}

@@ -1,0 +1,302 @@
+/* Importando a fonte */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+/* Reset e configurações gerais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Container geral */
+body {
+
+  height:100vh;
+  background: #212121;
+  color: #D9D9D9;
+}
+
+/* Header fixo */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 10%;
+  background: transparent;
+  /* display: flex; */
+  /* align-items: center; */
+  z-index: 100;
+  transition: 0.3s;
+}
+
+.interface{
+  max-width:1280px;
+  margin:0 auto;
+}
+
+/* header{
+  padding:40px 4%
+} */
+
+header > .interface{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+
+}
+
+header a{
+  color:#fff;
+  text-decoration:none;
+}
+
+header nav ul{
+  list-style-type:none;
+}
+
+header nav ul li{
+  display:inline-block;
+  padding:0 40px;
+
+}
+
+header cv-btn{
+  top:10px;
+}
+
+
+
+.logo {
+  font-size: 26px;
+  color: #D9D9D9;
+  font-weight: 600;
+  margin-right: auto;
+}
+
+/* .navbar a {
+  font-size: 18px;
+  color: #D9D9D9;
+  font-weight: 500;
+  margin-right: 35px;
+  transition: 0.5s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: #00f0ff;
+} */
+
+/* .toggle-icon {
+  display: flex;
+  font-size: 24px;
+  cursor: pointer;
+} */
+
+/* Home */
+.home {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 40px 25% 0;
+}
+
+.home-content {
+  max-width: 600px;
+}
+
+.home-content h1{
+  font-size: 56px;
+  line-height: 1.2;
+}
+
+
+
+.home-content p {
+  font-size: 16px;
+  margin: 15px 0;
+}
+
+/* Botão principal */
+/* .btn {
+  display: inline-block;
+  padding: 10px 15px;
+  background: transparent;
+  border: 2px solid #00f0ff;
+  border-radius: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  color: #00f0ff;
+  letter-spacing: 1px;
+  font-weight: 600;
+  transition: 0.5s;
+} */
+
+.btn:hover {
+  background: #00eeff8a;
+  color: #ffffff;
+}
+.cv-btn {
+  padding:10px 40px 10px 40px;
+  /* display: flex; */
+  font-size:18px;
+  font-weight:600;
+  background-color:#00f0ff;
+  border-radius:40px;
+  margin-top: 20px; 
+
+}
+
+
+/* Sobre */
+.sobre {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 10%;
+}
+
+.sobre-content {
+  max-width: 600px;
+}
+
+.sobre-content h2 span,
+.sobre-content h3 span {
+  color: #00f0ff;
+}
+
+.sobre-content p {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Certificados */
+.certificado {
+  padding: 60px 10%;
+}
+
+.certificado .container-formacao {
+  gap: 60px;
+  max-width: 600px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 25px;
+}
+
+.fomacao {
+  width: 470px;
+  height: 178px;
+  border-radius: 2px 2px 70px 2px;
+  transition: 0.2s;
+}
+
+.fomacao:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgb(139, 41, 106);
+}
+
+/* ===================== */
+/* ICONES COM TOOLTIP */
+/* ===================== */
+
+.wrapper {
+  display: inline-flex;
+  margin: 20px 0;
+}
+
+.wrapper .icon {
+  margin: 0 20px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.wrapper .icon span {
+  display: block;
+  height: 60px;
+  width: 60px;
+  color: #000;
+  background: #fff;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.wrapper .icon span i {
+  line-height: 60px;
+  font-size: 25px;
+}
+
+.wrapper .icon .tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  background: #333;
+  color: #D9D9D9;
+  padding: 10px 18px;
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: 25px;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.wrapper .icon:hover .tooltip {
+  top: -70px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.icon .tooltip:before {
+  position: absolute;
+  content: "";
+  height: 15px;
+  width: 15px;
+  background: inherit;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.wrapper .icon:hover span {
+  color: #D9D9D9;
+}
+
+.wrapper .icon:hover span,
+.wrapper .icon:hover .tooltip {
+  text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.4);
+}
+
+.wrapper .linkedin:hover span,
+.wrapper .linkedin:hover .tooltip {
+  background: #0077b5;
+}
+
+.wrapper .instagram:hover span,
+.wrapper .instagram:hover .tooltip {
+  background: #e1306c;
+}
+
+.wrapper .github:hover span,
+.wrapper .github:hover .tooltip {
+  background: #333;
+}
+
+
