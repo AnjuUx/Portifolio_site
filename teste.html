@@ -1,20 +1,300 @@
-body {
-  margin: 0;
-  height: 100vh;
-  background: black;
-  overflow: hidden;
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agência BRN</title>
 
-body::before {
-  content: "";
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(white, transparent) 1px 1px / 50px 50px;
-  animation: stars 40s linear infinite;
-}
+  <!-- Fontes & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
-@keyframes stars {
-  from { transform: translate(0, 0); }
-  to { transform: translate(-50px, -50px); }
-}
+  <style>
+    /* =========================
+       🎨 DESIGN TOKENS
+       ========================= */
+    :root {
+      --color-bg: #000;
+      --color-text: #fff;
+      --color-accent: #00ff08;
+      --color-muted: #5c5c5c;
+      --color-surface: #242424;
+
+      --font-body: 'Poppins', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 15px;
+      --radius-lg: 30px;
+      --radius-xl: 40px;
+
+      --transition-fast: 0.2s ease;
+      --shadow-focus: 0 0 0 3px var(--color-accent);
+
+      --container-max: 1280px;
+      --spacing-section: clamp(2rem, 5vw, 5rem);
+    }
+
+    /* =========================
+       ⚙️ RESET / BASE
+       ========================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    img, svg { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button, input, textarea { font-family: inherit; border: none; outline: none; }
+    :focus-visible { outline: var(--shadow-focus); }
+
+    /* =========================
+       📦 LAYOUT
+       ========================= */
+    .container { max-width: var(--container-max); margin: 0 auto; padding: 0 1rem; }
+    .flex { display: flex; gap: 1.5rem; }
+    .grid { display: grid; gap: 2rem; }
+
+    /* =========================
+       🔘 BOTÕES
+       ========================= */
+    .btn-primary {
+      display: inline-block;
+      padding: 0.7rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      background-color: var(--color-accent);
+      color: #000;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px var(--color-accent);
+    }
+
+    /* =========================
+       🧭 CABEÇALHO
+       ========================= */
+    header { padding: 1.5rem 0; }
+    header .container { display: flex; align-items: center; justify-content: space-between; }
+    .menu-desktop ul { list-style: none; display: flex; gap: 2rem; }
+    .menu-desktop a { color: var(--color-muted); transition: color var(--transition-fast), transform var(--transition-fast); }
+    .menu-desktop a:hover { color: var(--color-text); transform: scale(1.05); }
+    .btn-menu { display: none; background: none; color: var(--color-accent); font-size: 2rem; cursor: pointer; }
+
+    /* =========================
+       🏠 HERO
+       ========================= */
+    .hero {
+      padding: var(--spacing-section) 0;
+      display: grid;
+      align-items: center;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; }
+    .hero h1 span { color: var(--color-accent); }
+    .hero p { margin: 1.5rem 0; }
+    .hero-img img { animation: flutuar 3s ease-in-out infinite alternate; }
+    @keyframes flutuar { from { transform: translateY(0); } to { transform: translateY(20px); } }
+
+    /* =========================
+       ⭐ ESPECIALIDADES
+       ========================= */
+    .section { padding: var(--spacing-section) 0; }
+    .section-title { text-align: center; font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 2rem; }
+    .section-title span { color: var(--color-accent); }
+    .card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .card i { font-size: 3rem; color: var(--color-accent); margin-bottom: 1rem; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 4px 16px #0006; }
+
+    /* =========================
+       👤 SOBRE
+       ========================= */
+    .about { align-items: center; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .about h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: 1rem; }
+    .about h2 span { color: var(--color-accent); }
+    .about p { margin-bottom: 1rem; text-align: justify; }
+    .social-links { display: flex; gap: 1rem; }
+    .social-links a {
+      background: var(--color-accent);
+      color: #000;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .social-links a:hover { transform: scale(1.1); box-shadow: 0 0 10px var(--color-accent); }
+
+    /* =========================
+       🖼️ PORTFÓLIO
+       ========================= */
+    .portfolio { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .project { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
+    .project img { transition: transform 0.6s ease; }
+    .project:hover img { transform: scale(1.1); }
+    .project figcaption {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: #0009; color: var(--color-text);
+      font-weight: 600; font-size: 1.2rem;
+      opacity: 0; transition: opacity var(--transition-fast);
+    }
+    .project:hover figcaption { opacity: 1; }
+
+    /* =========================
+       📬 FORMULÁRIO
+       ========================= */
+    form {
+      max-width: 500px; margin: 2rem auto 0;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    form input, form textarea {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-size: 1rem;
+    }
+    form textarea { resize: vertical; min-height: 150px; }
+    form button { align-self: center; }
+
+    /* =========================
+       📌 RODAPÉ
+       ========================= */
+    .footer { background: #111; padding: 2rem 0; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 2rem;
+      border-bottom: 1px solid var(--color-accent); padding-bottom: 1rem;
+    }
+    .footer-bottom { text-align: center; margin-top: 1rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <!-- 🧭 Header -->
+  <header>
+    <div class="container">
+      <a href="/" class="logo">
+        <img src="images/logo.png" alt="Logotipo Agência BRN">
+      </a>
+      <nav class="menu-desktop" aria-label="Menu principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button class="btn-menu" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
+    </div>
+  </header>
+
+  <!-- 🏠 Hero -->
+  <main id="inicio">
+    <section class="hero container">
+      <div>
+        <h1>Transformando <span>ideias</span> em realidade digital.</h1>
+        <p>Criatividade e inovação lado a lado. Design impactante, funcionalidade intuitiva e resultados reais.</p>
+        <a href="#contato" class="btn-primary">Entre em contato</a>
+      </div>
+      <figure class="hero-img">
+        <img src="images/pessoa.png" alt="Pessoa representando inovação digital">
+      </figure>
+    </section>
+
+    <!-- ⭐ Especialidades -->
+    <section id="especialidades" class="section container">
+      <h2 class="section-title">Minhas <span>Especialidades</span></h2>
+      <div class="grid">
+        <article class="card"><i class="bi bi-code-square"></i><h3>Website</h3><p>Sites rápidos, responsivos e acessíveis.</p></article>
+        <article class="card"><i class="bi bi-cart"></i><h3>Loja Online</h3><p>E-commerce otimizado para performance e UX.</p></article>
+        <article class="card"><i class="bi bi-wordpress"></i><h3>Blog</h3><p>Plataformas de conteúdo fáceis de gerenciar, com SEO forte.</p></article>
+      </div>
+    </section>
+
+    <!-- 👤 Sobre -->
+    <section id="sobre" class="section container">
+      <div class="grid about">
+        <figure><img src="images/foto.png" alt="Foto de Bruno Rodrigues, desenvolvedor"></figure>
+        <div>
+          <h2>Muito prazer, sou <span>Bruno Rodrigues</span>.</h2>
+          <p>Desenvolvedor front-end apaixonado por criar experiências digitais de impacto.</p>
+          <nav aria-label="Redes sociais">
+            <ul class="social-links">
+              <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+              <li><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a></li>
+              <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🖼️ Portfólio -->
+    <section id="portfolio" class="section container">
+      <h2 class="section-title">Meu <span>Portfólio</span></h2>
+      <div class="grid portfolio">
+        <figure class="project"><img src="images/projeto1.jpg" alt="Preview do Projeto 1"><figcaption>Projeto 1</figcaption></figure>
+        <figure class="project"><img src="images/projeto2.jpg" alt="Preview do Projeto 2"><figcaption>Projeto 2</figcaption></figure>
+        <figure class="project"><img src="images/projeto3.jpg" alt="Preview do Projeto 3"><figcaption>Projeto 3</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 📬 Formulário -->
+    <section id="contato" class="section container">
+      <h2 class="section-title">Fale <span>Comigo</span></h2>
+      <form action="/enviar" method="POST">
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome" type="text" required>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="telefone">Celular</label>
+        <input id="telefone" name="telefone" type="tel" placeholder="(99) 99999-9999">
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" required></textarea>
+
+        <button type="submit" class="btn-primary">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- 📌 Rodapé -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <img src="images/logo.png" alt="Logo Agência BRN">
+        <ul class="social-links">
+          <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+          <li><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p><i class="bi bi-envelope-fill"></i> <a href="mailto:contato@bruno.com.br">contato@bruno.com.br</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
